@@ -1,0 +1,538 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e0b1bcb;
+  color: #fff4e3;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.wrapper {
+  width: 92%;
+  max-width: 52rem;
+  margin: 2rem auto;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.chapter {
+  margin: .4rem 0 1rem;
+  color: #f6c192;
+}
+
+/* scene1 cake */
+#birthdayScene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #4d3842;
+}
+
+#birthdayImage,
+#candleCanvas,
+#smokeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#birthdayImage {
+  object-fit: cover;
+}
+
+#smokeLayer {
+  pointer-events: none;
+}
+
+#storyText {
+  min-height: 3.2em;
+}
+
+button {
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border: 0;
+  border-radius: .4rem;
+  background: #f6c192;
+  color: #211b26;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff4e3;
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* scene1 memory */
+#memoryImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#memoryCaption {
+  min-height: 3.2em;
+}
+
+#memoryPicture {
+  position: relative;
+}
+
+#memoryPicture #helmetBtn {
+  position: absolute;
+  left: 58%;
+  top: 57%;
+  transform: translate(-50%, -50%);
+  width: 20%;
+  min-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: 2px solid #fff4e3;
+  border-radius: 0;
+}
+
+#memoryPicture #helmetBtn:hover {
+  background: rgba(255, 244, 227, 0.2);
+}
+
+
+/* scene 2 */
+#radioPicture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #4d3842;
+}
+
+#radioImage{
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .75rem;
+}
+
+#radioImage.hallwayShake {
+  animation: hallwayShake .55s ease-out;
+filter: brightness(40%);
+}
+
+@keyframes hallwayShake {
+  0%, 100% { transform: translateX(0) scale(1.03); }
+  20%, 60% { transform: translateX(-6px) scale(1.03); }
+  40%, 80% { transform: translateX(6px) scale(1.03); }
+}
+
+#tuningControls {
+  width: 90%;
+  max-width: 30rem;
+  margin: 1rem auto;
+}
+
+#radioDial {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  accent-color: #f6c192;
+}
+
+#radioNeedle {
+  position: absolute;
+  bottom: 8%;
+  left: 15%;
+  width: 70%;
+  height: 6px;
+  background: #211b26;
+  border-radius: 6px;
+}
+
+#radioNeedle::after {
+  content: "";
+  position: absolute;
+  left: var(--dialPosition, 0%);
+  top: -4px;
+  width: 5px;
+  height: 14px;
+  background: #f6c192;
+  transform: translateX(-50%);
+}
+
+#radioMessage {
+  max-width: 34rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  border: 1px solid #f6c192;
+  border-radius: .5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #radioImage.hallwayShake {
+    animation: none;
+  }
+}
+
+/* scene 3 */
+#walkPicture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #211b26;
+}
+
+#walkImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#walkImage.darkWalk {
+  filter: brightness(65%);
+}
+
+.walkSpot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid #fff4e3;
+  border-radius: 0;
+}
+
+.packSpot {
+  top: 50%;
+  width: 20%;
+  aspect-ratio: 1;
+}
+
+#bunnyBtn {
+  left: 20%;
+}
+
+#photoBtn {
+  left: 50%;
+}
+
+#notebookBtn {
+  left: 82%;
+}
+
+#frontDoorBtn {
+  left: 85%;
+  top: 42%;
+  width: 20%;
+  height: 80%;
+}
+
+#shelterDoorBtn {
+  left: 72%;
+  top: 54%;
+  width: 20%;
+  height: 50%;
+}
+
+#lookBackBtn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  touch-action: none;
+}
+
+/* scene 4 */
+.scene4Picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #101c36;
+}
+
+.scene4Picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#tentFlapView img {
+  filter: brightness(25%);
+}
+
+#peekBtn {
+  left: 78%;
+  top: 45%;
+  width: 25%;
+  height: 55%;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .1);
+}
+
+#warCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* scene 5 */
+#tentShade {
+  --light-x: 50%;
+  --light-y: 50%;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .85);
+  pointer-events: none;
+}
+
+#tentShade.flashlightOn {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    transparent 8%,
+    rgba(0, 0, 0, .85) 20%
+  );
+}
+
+#breadPicture.searching {
+  touch-action: none;
+}
+
+#breadBtn {
+  left: 20%;
+  top: 80%;
+  width: 16%;
+  aspect-ratio: 1;
+  background: transparent;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+#breadPicture.eyesClosing {
+  animation: closeEyes 1.4s ease-in-out 3 forwards;
+}
+
+@keyframes closeEyes {
+  0%   { filter: brightness(100%); }
+  65%  { filter: brightness(0%); }
+  100% { filter: brightness(0%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #breadPicture.eyesClosing {
+    animation: none;
+    filter: brightness(0%);
+  }
+}
+
+/* scene 6 */
+#hospitalView.wakingUp {
+  animation: openEyes 1.5s ease-out;
+}
+
+@keyframes openEyes {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#hospitalPicture .walkSpot {
+  width: 25%;
+  height: 35%;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .1);
+}
+
+#hospitalPicture .walkSpot:hover,
+#hospitalPicture .walkSpot:focus-visible {
+  border-color: rgba(255, 255, 255, .7);
+}
+
+#momBtn {
+  left: 20%;
+  top: 28%;
+}
+
+#dadBtn {
+  left: 85%;
+  top: 55%;
+}
+
+#minaBtn {
+  left: 50%;
+  top: 35%;
+}
+
+#windowBtn {
+  left: 80%;
+  top: 20%;
+}
+
+#hospitalBubble {
+  position: absolute;
+  width: min(85%, 24rem);
+  margin: 0;
+  padding: .65rem .8rem;
+  border-radius: .75rem;
+  background: #fff4e3;
+  color: #211b26;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+#hospitalBubble.momBubble {
+  left: 4%;
+  top: 5%;
+}
+
+#hospitalBubble.dadBubble {
+  right: 4%;
+  top: 5%;
+}
+
+#hospitalBubble.minaBubble {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+}
+
+#rememberedWish {
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hospitalView.wakingUp {
+    animation: none;
+  }
+}
+
+#endingText {
+  animation: fadeInEnding 2s ease-out;
+}
+
+@keyframes fadeInEnding {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #endingText {
+    animation: none;
+  }
+}
+
+.communityGuide {
+    margin: 1rem 0 .75rem;
+    text-align: center;
+}
+
+.communityLights {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 20rem;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(#8b8191, #8b8191) center / 90% 2px no-repeat;
+}
+
+.communityLights button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid #8b8191;
+    border-radius: 50%;
+    background: #211b26;
+}
+
+.communityLights button.isLit {
+    background: #f6c192;
+    border-color: #f6c192;
+}
+
+.communityLights button[aria-current="step"] {
+    border-color: #fff4e3;
+}
+
+.communityLights button:disabled {
+    opacity: 1;
+}
+
+/* restart and volume button */
+#storyCover {
+    position: relative;
+    overflow: hidden;
+}
+.storyControls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+}
+
+/* cover page */
+#storyCover, #endingText {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    background: #b9dbf4 url("../images/doveBackground.png") center / cover no-repeat;
+    color: #142f49;
+}
+
+#storyCover[hidden], #endingText[hidden] {
+    display: none;
+}
+
+.coverPanel {
+    width: 100%;
+    max-width: 44rem;
+    margin: auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .65);
+    text-align: left;
+}
+
+.coverPanel h1 {
+    margin: 0 0 1.25rem;
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 4rem);
+}
+
+#beginStoryBtn, #restartLifeBtn {
+    display: block;
+    margin: 1.5rem auto 0;
+    background: #173e60;
+    color: white;
+}
