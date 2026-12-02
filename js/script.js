@@ -239,7 +239,7 @@ familyBtn.addEventListener("click", function () {
     radioImage.src = "images/familyRadio.png";
     radioImage.alt = "My family gathered around the radio at home.";
 
-  radioStory.textContent = "Mom held my hand. Dad looked down at his phone. “The connection's gone. Let's try the radio.”";
+    radioStory.textContent = "Mom held my hand. Dad looked down at his phone. “The connection's gone. Let's try the radio.”";
 
     radioBtn.hidden = false;
     radioBtn.focus();
